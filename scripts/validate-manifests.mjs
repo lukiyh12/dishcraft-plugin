@@ -159,8 +159,8 @@ if (skill !== undefined) {
   } else if (frontmatter.get('name') !== name) {
     report(skillFile, 'frontmatter name must be dishcraft');
   }
-  const urls = [...skill.matchAll(/`(https?:\/\/[^`\s]+)`|(https?:\/\/[^\s<>"'`)\]]+)/gi)]
-    .map(([, code, bare]) => code ?? bare.replace(/[.,;!]+$/, ''));
+  const urls = [...skill.matchAll(/`(https?:\/\/[^`\s]+)`|(\]\(\s*<?|<)?(https?:\/\/[^\s<>"'`)\]]+)/gi)]
+    .map(([, code, link, url]) => code ?? (link ? url : url.replace(/[.,;!]+$/, '')));
   const mcpUrls = urls.filter((url) => {
     try {
       const { hostname, pathname } = new URL(url);
