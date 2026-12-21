@@ -131,12 +131,32 @@ for (const file of mcpFiles) {
   }
 }
 
+function readSkillFrontmatter(text) {
+  const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
+  if (frontmatter === undefined) return;
+  const fields = new Map();
+  let block = false;
+  for (const line of frontmatter.split(/\r?\n/)) {
+    if (/^\s*(?:#.*)?$/.test(line) || (block && /^ +\S/.test(line))) continue;
+    const field = line.match(/^([a-z][a-z0-9_-]*):(?:[ \t]+(.*)|$)/i);
+    if (!field || fields.has(field[1])) return;
+    const [, key, value = ''] = field;
+    const quoted = value.match(/^(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')(?:[ \t]+#.*)?[ \t]*$/);
+    const plain = value.replace(/(?:^|[ \t]+)#.*$/, '').trimEnd();
+    block = !quoted && /^[>|](?:[+-][1-9]?|[1-9][+-]?)?$/.test(plain);
+    if (!quoted && !block && (/^["'|>]/.test(plain) || /:(?:[ \t]|$)/.test(plain))) return;
+    fields.set(key, quoted ? (quoted[1] ?? quoted[2]) : plain);
+  }
+  return fields;
+}
+
 const skill = read(skillFile);
 if (skill !== undefined) {
   inspectText(skillFile, skill);
-  const frontmatter = skill.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
-  const names = [...(frontmatter ?? '').matchAll(/^name:[ \t]*(.*)$/gm)];
-  if (names.length !== 1 || ![name, '"' + name + '"', "'" + name + "'"].includes(names[0][1].trim())) {
+  const frontmatter = readSkillFrontmatter(skill);
+  if (!frontmatter) {
+    report(skillFile, 'invalid or unsupported frontmatter');
+  } else if (frontmatter.get('name') !== name) {
     report(skillFile, 'frontmatter name must be dishcraft');
   }
   const urls = skill.match(/https?:\/\/[^\s<>"'`)\]]+/gi) ?? [];
