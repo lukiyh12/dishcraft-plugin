@@ -1,0 +1,13 @@
+{
+  "name": "dishcraft",
+  "displayName": "Dishcraft",
+  "version": "1.4.0",
+  "description": "Search community recipes, scale servings, build shopping lists, and save or publish recipes to your Dishcraft account.",
+  "author": {
+    "name": "LegAI Assistant, Inc.",
+    "url": "https://trydishcraft.com"
+  },
+  "homepage": "https://trydishcraft.com/ai",
+  "repository": "https://github.com/lukiyh12/dishcraft-plugin",
+  "license": "MIT"
+}

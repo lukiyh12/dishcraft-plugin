@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dishcraft": {
+      "type": "http",
+      "url": "https://trydishcraft.com/mcp"
+    }
+  }
+}

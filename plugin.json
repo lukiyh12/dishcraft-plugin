@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dishcraft",
+  "displayName": "Dishcraft",
+  "version": "1.4.0",
+  "description": "Search community recipes, scale servings, build shopping lists, and save or publish recipes to your Dishcraft account.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find a quick kimchi fried rice recipe on Dishcraft",
+    "Scale this recipe to 6 servings and build a combined shopping list",
+    "Save the recipe from our conversation as a private Dishcraft draft"
+  ],
+  "author": {
+    "name": "LegAI Assistant, Inc.",
+    "url": "https://trydishcraft.com"
+  },
+  "homepage": "https://trydishcraft.com/ai",
+  "repository": "https://github.com/lukiyh12/dishcraft-plugin",
+  "license": "MIT",
+  "keywords": ["recipes", "cooking", "meal-planning", "shopping-list", "food"]
+}
