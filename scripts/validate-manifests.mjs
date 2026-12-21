@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const name = 'dishcraft';
 const endpoint = 'https://trydishcraft.com/mcp';
+const endpointHost = new URL(endpoint).hostname;
 const skillFile = 'skills/dishcraft/SKILL.md';
 const pluginFiles = ['plugin.json', '.claude-plugin/plugin.json', '.cursor-plugin/plugin.json'];
 const mcpFiles = ['mcp_config.json', '.mcp.json'];
@@ -159,8 +160,16 @@ if (skill !== undefined) {
   } else if (frontmatter.get('name') !== name) {
     report(skillFile, 'frontmatter name must be dishcraft');
   }
-  const urls = skill.match(/https?:\/\/[^\s<>"'`)\]]+/gi) ?? [];
-  const mcpUrls = urls.filter((url) => /\/mcp(?:$|[/?#])/i.test(url));
+  const urls = [...skill.matchAll(/`(https?:\/\/[^`\s]+)`|(https?:\/\/[^\s<>"'`)\]]+)/gi)]
+    .map(([, code, bare]) => code ?? bare.replace(/[.,;!]+$/, ''));
+  const mcpUrls = urls.filter((url) => {
+    try {
+      const { hostname, pathname } = new URL(url);
+      return hostname === endpointHost && /^\/mcp(?:[/.]|$)/i.test(pathname);
+    } catch {
+      return false;
+    }
+  });
   if (!mcpUrls.length || mcpUrls.some((url) => url !== endpoint)) {
     report(skillFile, 'MCP URL must be ' + endpoint);
   }
